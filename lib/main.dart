@@ -1,5 +1,6 @@
-
 import 'dart:typed_data';
+import 'screens/monthly_production_screen.dart';
+import 'screens/inventory_management_screen.dart';
 
 import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
@@ -1209,10 +1210,25 @@ int selectedYear = 2026;
                 buildUnscheduledOrders(),
 
               if (selectedCategory == 4)
-                buildComingSoon('Monthly Production'),
+  MonthlyProductionScreen(
+    orders: groupedSalesOrders,
+    selectedMonth: selectedMonth,
+    selectedYear: selectedYear,
+    onMonthChanged: (month) {
+      setState(() {
+        selectedMonth = month;
+      });
+    },
+    onYearChanged: (year) {
+      setState(() {
+        selectedYear = year;
+      });
+    },
+    onViewDetails: showOrderDetails,
+  ),
 
               if (selectedCategory == 5)
-                buildComingSoon('Inventory Management'),
+  const InventoryManagementScreen(),
 
               if (selectedCategory == 6)
                 buildComingSoon(
